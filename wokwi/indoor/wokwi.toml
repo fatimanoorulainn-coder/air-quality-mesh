@@ -1,0 +1,9 @@
+# Wokwi for VS Code - indoor node
+# Build first:  pio run -e indoor
+# Then: Command Palette -> "Wokwi: Select Config File" -> wokwi/indoor/wokwi.toml
+#       Command Palette -> "Wokwi: Start Simulator"
+# Headless:     wokwi-cli wokwi/indoor
+[wokwi]
+version = 1
+firmware = '../../.pio/build/indoor/firmware.bin'
+elf = '../../.pio/build/indoor/firmware.elf'

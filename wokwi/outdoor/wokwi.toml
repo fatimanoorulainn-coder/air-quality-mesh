@@ -1,0 +1,9 @@
+# Wokwi for VS Code - outdoor node
+# Build first:  pio run -e outdoor
+# Then: Command Palette -> "Wokwi: Select Config File" -> wokwi/outdoor/wokwi.toml
+#       Command Palette -> "Wokwi: Start Simulator"
+# Headless:     wokwi-cli wokwi/outdoor
+[wokwi]
+version = 1
+firmware = '../../.pio/build/outdoor/firmware.bin'
+elf = '../../.pio/build/outdoor/firmware.elf'

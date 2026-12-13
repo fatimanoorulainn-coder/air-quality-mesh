@@ -1,0 +1,394 @@
+{
+  "version": 1,
+  "author": "SP-19 Member 1",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -120,
+      "left": -140,
+      "attrs": {
+        "temperature": "24",
+        "humidity": "55"
+      }
+    },
+    {
+      "type": "wokwi-slide-potentiometer",
+      "id": "potPm",
+      "top": 220,
+      "left": -330,
+      "attrs": {
+        "travelLength": "30"
+      }
+    },
+    {
+      "type": "wokwi-slide-potentiometer",
+      "id": "potNo2",
+      "top": 320,
+      "left": -330,
+      "attrs": {
+        "travelLength": "30"
+      }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "swFault",
+      "top": -110,
+      "left": -260,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledStatus",
+      "top": -110,
+      "left": 150,
+      "attrs": {
+        "color": "blue"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rStatus",
+      "top": -20,
+      "left": 150,
+      "attrs": {
+        "value": "220"
+      },
+      "rotate": 90
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnMode",
+      "top": -120,
+      "left": 280,
+      "attrs": {
+        "color": "blue",
+        "label": "MODE"
+      }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relayHepa",
+      "top": 60,
+      "left": 300,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledFan",
+      "top": 160,
+      "left": 420,
+      "attrs": {
+        "color": "white",
+        "label": "FAN"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rFan",
+      "top": 180,
+      "left": 330,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servoDamper",
+      "top": 250,
+      "left": 300,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledGreen",
+      "top": -40,
+      "left": 420,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledYellow",
+      "top": -40,
+      "left": 470,
+      "attrs": {
+        "color": "yellow"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledRed",
+      "top": -40,
+      "left": 520,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rG",
+      "top": 30,
+      "left": 380,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rY",
+      "top": 60,
+      "left": 380,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rR",
+      "top": 90,
+      "left": 380,
+      "attrs": {
+        "value": "220"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "dht1:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "dht1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "dht1:SDA",
+      "esp:4",
+      "green",
+      []
+    ],
+    [
+      "potPm:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "potPm:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "potPm:SIG",
+      "esp:34",
+      "orange",
+      []
+    ],
+    [
+      "potNo2:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "potNo2:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "potNo2:SIG",
+      "esp:35",
+      "purple",
+      []
+    ],
+    [
+      "swFault:2",
+      "esp:27",
+      "yellow",
+      []
+    ],
+    [
+      "swFault:3",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "swFault:1",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "esp:23",
+      "rStatus:1",
+      "blue",
+      []
+    ],
+    [
+      "rStatus:2",
+      "ledStatus:A",
+      "blue",
+      []
+    ],
+    [
+      "ledStatus:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "btnMode:1.l",
+      "esp:14",
+      "blue",
+      []
+    ],
+    [
+      "btnMode:2.l",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "relayHepa:VCC",
+      "esp:5V",
+      "red",
+      []
+    ],
+    [
+      "relayHepa:GND",
+      "esp:GND.3",
+      "black",
+      []
+    ],
+    [
+      "relayHepa:IN",
+      "esp:26",
+      "orange",
+      []
+    ],
+    [
+      "esp:25",
+      "rFan:1",
+      "white",
+      []
+    ],
+    [
+      "rFan:2",
+      "ledFan:A",
+      "white",
+      []
+    ],
+    [
+      "ledFan:C",
+      "esp:GND.3",
+      "black",
+      []
+    ],
+    [
+      "servoDamper:V+",
+      "esp:5V",
+      "red",
+      []
+    ],
+    [
+      "servoDamper:GND",
+      "esp:GND.3",
+      "black",
+      []
+    ],
+    [
+      "servoDamper:PWM",
+      "esp:13",
+      "orange",
+      []
+    ],
+    [
+      "esp:19",
+      "rG:1",
+      "green",
+      []
+    ],
+    [
+      "rG:2",
+      "ledGreen:A",
+      "green",
+      []
+    ],
+    [
+      "ledGreen:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "esp:18",
+      "rY:1",
+      "yellow",
+      []
+    ],
+    [
+      "rY:2",
+      "ledYellow:A",
+      "yellow",
+      []
+    ],
+    [
+      "ledYellow:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "esp:21",
+      "rR:1",
+      "red",
+      []
+    ],
+    [
+      "rR:2",
+      "ledRed:A",
+      "red",
+      []
+    ],
+    [
+      "ledRed:C",
+      "esp:GND.2",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {},
+  "serialMonitor": {
+    "display": "terminal",
+    "convertEol": true
+  }
+}
