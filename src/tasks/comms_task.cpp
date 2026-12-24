@@ -10,7 +10,7 @@
 #include <time.h>
 
 #include "../app.h"
-#include "../net/pubsub_transport.h"
+#include "../net/qos1_transport.h"
 #include "ring_buffer.h"
 #include "topics.h"
 
@@ -18,7 +18,7 @@ namespace aq {
 
 namespace {
 
-PubSubTransport transport;
+Qos1Transport transport;
 RingBuffer<OutMsg, 20> offlineBuffer;  // ~10 KB: 200 s of telemetry at 10 s/msg
 
 char topicTelemetry[96], topicState[96], topicStatus[96], topicCmd[96];
