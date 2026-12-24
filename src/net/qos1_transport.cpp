@@ -39,7 +39,10 @@ bool Qos1Transport::begin(const TransportConfig& cfg) {
 bool Qos1Transport::tryConnectMqtt() {
   // Last Will: broker publishes retained "offline" if we vanish.
   if (cfg_.lwtTopic) client_.setWill(cfg_.lwtTopic, "offline", true, 1);
-  if (!client_.connect(cfg_.clientId, cfg_.username, cfg_.password)) return false;
+  disableCore0WDT();
+  bool ok = client_.connect(cfg_.clientId, cfg_.username, cfg_.password);
+  enableCore0WDT();
+  if (!ok) return false;
   if (cfg_.lwtTopic) client_.publish(cfg_.lwtTopic, "online", true, 1);
   for (int i = 0; i < subCount_; ++i) client_.subscribe(subs_[i], 1);
   return client_.connected();

@@ -10,6 +10,9 @@
 #include <time.h>
 
 #include "../app.h"
+#if __has_include("../certs.h")
+#include "../certs.h"  // generated, never committed
+#endif
 #include "../net/qos1_transport.h"
 #include "ring_buffer.h"
 #include "topics.h"
@@ -104,6 +107,11 @@ void commsTask(void*) {
   tc.lwtTopic = topicStatus;
   tc.keepAliveS = 15;
   // M2: set tc.caCert / tc.clientCert / tc.clientKey here for mTLS.
+#ifdef AQ_HAVE_CERTS
+  tc.caCert = AQ_CA_CERT;
+  tc.clientCert = AQ_CLIENT_CERT;
+  tc.clientKey = AQ_CLIENT_KEY;
+#endif
   transport.begin(tc);
   transport.setMessageHandler(onMessage, 0);
   if (id.role == ROLE_INDOOR) {

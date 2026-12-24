@@ -64,7 +64,7 @@ const uint32_t BUTTON_DEBOUNCE_MS = 250;
 // ---- FreeRTOS ----------------------------------------------------------------
 const uint32_t STACK_SENSOR = 4096;
 const uint32_t STACK_CONTROL = 8192;
-const uint32_t STACK_COMMS = 8192;   // M2: raise to ~12 KB when mTLS is enabled
+const uint32_t STACK_COMMS = 12288;   // M2: raise to ~12 KB when mTLS is enabled
 const uint8_t PRIO_SENSOR = 3;
 const uint8_t PRIO_CONTROL = 3;
 const uint8_t PRIO_COMMS = 2;
