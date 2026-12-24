@@ -55,3 +55,7 @@ The rules live in `broker/acl`.
 - The private key is compiled into the firmware and can be extracted from it.
 - Certificates last 365 days. There is no revocation or renewal process.
 - Access rules cover zone z1 only. The backend and forecaster need their own certificates and rules.
+
+## Simulated gateway
+
+`gateway/sim_node.py` sends 10-byte UDP frames to `gateway/gateway.py`, which publishes them as `out-z1-02` over mTLS. It shows the gateway's translation role. It is not real 6LoWPAN: there is no 802.15.4 radio, IPv6 or header compression, and the UDP link is not encrypted.
