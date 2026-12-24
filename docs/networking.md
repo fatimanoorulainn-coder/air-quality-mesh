@@ -49,7 +49,7 @@ The rules live in `broker/acl`.
 ## Known limits
 
 - No 6LoWPAN. The ESP32 here uses simulated Wi-Fi.
-- Indoor and outdoor nodes have not been run at the same time, so the indoor node reading outdoor data is untested.
+- Indoor and outdoor nodes have not been run at the same time, but the indoor node did receive a reading injected with the outdoor certificate.
 - The buffer is lost on reboot, and the oldest readings are overwritten when it fills.
 - The core 0 idle watchdog is off during connection, because the TLS handshake triggered it in Wokwi.
 - The private key is compiled into the firmware and can be extracted from it.
