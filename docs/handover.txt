@@ -1,0 +1,199 @@
+
+
+# Member 3 – Backend, Docker & Data Analytics Handover
+
+**Project:** SP-19 – Smart Ambient Air-Quality, Smog-Forecasting & Automated Purifier Mesh  
+**Role:** Member 3 – Backend, Docker & Data Analytics  
+**Repository:** https://github.com/fatimanoorulainn-coder/air-quality-mesh
+
+## 1. Responsibilities
+
+Member 3 was responsible for developing and integrating the backend infrastructure, MQTT communication, data processing, time-series storage, and visualization components.
+
+## 2. Implemented Components
+
+### A. Docker Infrastructure
+- Configured Docker Compose for the project services.
+- Containerized the gateway, MQTT broker, Node-RED, InfluxDB, and Grafana.
+- Configured service communication through the Docker network.
+
+### B. MQTT Broker and Security
+- Configured Mosquitto MQTT broker.
+- Enabled MQTT communication over TLS on port 8883.
+- Implemented mutual TLS (mTLS) authentication.
+- Configured CA certificates, client authentication, and Access Control Lists (ACL).
+- Disabled anonymous access.
+
+### C. Node-RED Integration
+- Connected Node-RED with the MQTT broker.
+- Configured telemetry subscriptions for `aq/#`.
+- Configured sensor status subscriptions.
+- Implemented JSON parsing, telemetry validation, and data transformation.
+- Configured data forwarding to InfluxDB.
+- Implemented WebSocket output for live dashboard updates.
+
+### D. InfluxDB
+- Configured InfluxDB 2.7.
+- Organization: `sp19`
+- Bucket: `air_quality`
+- Measurement: `air_quality`
+
+Stored telemetry fields:
+- PM2.5
+- NO2
+- Temperature
+- Humidity
+- Sequence number
+
+Stored tags:
+- Node
+- Zone
+- Role
+
+### E. Grafana
+Created the dashboard:
+
+**SP-19 Smart Air Quality Monitoring**
+
+Implemented panels:
+1. PM2.5 Live Monitoring
+2. NO2 Monitoring
+3. Temperature Monitoring
+4. Humidity Monitoring
+5. PM2.5 Comparison by Sensor (query still pending)
+
+Exported the dashboard configuration to `docs/grafana-dashboard.json`.
+
+### F. Public Web Dashboard
+Developed a public-facing dashboard using:
+- HTML
+- CSS
+- JavaScript
+- WebSocket communication
+
+Features:
+- Live sensor readings.
+- Real-time telemetry updates.
+- Historical PM2.5 chart.
+
+Local dashboard URL: `http://localhost:5500`
+
+## 3. Project Service URLs
+
+| Service | Local URL |
+|---|---|
+| Node-RED | http://localhost:1880 |
+| InfluxDB | http://localhost:8086 |
+| Grafana | http://localhost:3000 |
+| Public Dashboard | http://localhost:5500 |
+
+MQTT broker:
+- Host: `localhost`
+- Port: `8883`
+- Protocol: MQTT over TLS
+
+## 4. How to Run the Project
+
+Open PowerShell and navigate to the repository:
+
+```powershell
+cd D:\air-quality-mesh
+```
+
+Start Docker services:
+
+```powershell
+docker compose up -d
+```
+
+Check running containers:
+
+```powershell
+docker compose ps
+```
+
+Open the following services:
+- Node-RED: `http://localhost:1880`
+- InfluxDB: `http://localhost:8086`
+- Grafana: `http://localhost:3000`
+
+Start the public dashboard server in a separate PowerShell window:
+
+```powershell
+cd D:\air-quality-mesh\dashboard
+python -m http.server 5500
+```
+
+Open `http://localhost:5500`.
+
+**Important:** Docker volumes preserve data when containers are stopped and restarted normally. Do not use `docker compose down -v`, because it can delete persistent project data.
+
+## 5. Important Project Files
+
+```text
+air-quality-mesh/
+│
+├── compose.yaml
+├── .gitignore
+│
+├── broker/
+│   ├── mosquitto.conf
+│   └── acl
+│
+├── gateway/
+│   ├── Dockerfile
+│   └── requirements.txt
+│
+├── dashboard/
+│   ├── index.html
+│   ├── style.css
+│   └── app.js
+│
+└── docs/
+    ├── member-3-backend-integration.md
+    ├── member-3-nodered-flows.json
+    ├── grafana-dashboard.json
+    └── member-3-handover.md
+```
+
+## 6. Pending Verification and Improvements
+
+The following tasks should be completed or verified during the next integration phase:
+
+1. Verify that telemetry from the second sensor (`out-z1-01`) is successfully stored in InfluxDB.
+2. Complete the PM2.5 Comparison by Sensor Grafana panel by configuring its InfluxDB query.
+3. Perform end-to-end integration testing of MQTT, Node-RED, InfluxDB, and Grafana.
+4. Capture screenshots of the running services and dashboards for project evidence.
+5. Prepare an InfluxDB backup if the project is transferred to another computer.
+
+**Note:** Valid sensor JSON was received in Node-RED during testing, but successful storage of the second sensor's data in InfluxDB has not yet been confirmed.
+
+## 7. GitHub Submission
+
+The following work has been committed and pushed to the main branch:
+
+- Backend and Docker integration.
+- Dashboard source files.
+- Node-RED flow export.
+- Backend integration documentation.
+- Grafana dashboard JSON export.
+
+Latest commit: `11f6cf3`
+
+Repository:
+
+https://github.com/fatimanoorulainn-coder/air-quality-mesh
+
+## 8. Security Notes
+
+- Do not commit `.env` files containing credentials.
+- Do not share private keys or certificate secrets.
+- Do not expose InfluxDB API tokens.
+- Keep sensitive configuration files outside public GitHub commits.
+
+## 9. Handover Summary
+
+Member 3 has implemented the core backend infrastructure, secured MQTT communication, Node-RED integration, InfluxDB storage configuration, Grafana monitoring dashboard, and public live dashboard.
+
+The implementation and configuration files have been pushed to GitHub. The remaining verification and integration improvements are documented above for completion during the next project phase.
+
