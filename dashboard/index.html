@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SP-19 | Smart Air Quality Monitor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Smart Ambient Air Quality Monitor</h1>
+        <p>SP-19 | Real-Time Air Quality Monitoring System</p>
+    </header>
+
+    <main>
+
+        <section class="status-section">
+            <h2>Connection Status</h2>
+
+            <p>Dashboard Connection:</p>
+            <p id="connectionStatus" class="offline">Disconnected</p>
+
+            <p id="lastUpdated">Waiting for sensor data...</p>
+        </section>
+
+        <section class="sensors-section">
+            <h2>Live Sensor Monitoring</h2>
+            <p class="section-description">
+                Individual air-quality readings from connected sensors.
+            </p>
+
+            <div id="sensorContainer" class="sensor-container">
+                <p id="waitingMessage">Waiting for sensor data...</p>
+            </div>
+        </section>
+
+        <section class="history-section">
+            <h2>Historical Air Quality Trends</h2>
+
+            <div class="history-card">
+                <h3>PM2.5 History (Last Hour)</h3>
+                <canvas id="pm25Chart" width="900" height="300"></canvas>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>SP-19 Smart Air Quality Monitoring Project</p>
+        <p>ITU | IoT Project</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

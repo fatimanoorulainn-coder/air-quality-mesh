@@ -1,0 +1,102 @@
+services:
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: aq-mosquitto
+    restart: unless-stopped
+    ports:
+      - "8883:8883"
+    volumes:
+      - ./broker:/mosquitto/config:ro
+    networks:
+      aq-network:
+        aliases:
+          - host.wokwi.internal
+
+  nodered:
+    image: nodered/node-red:latest
+    container_name: aq-nodered
+    restart: unless-stopped
+    ports:
+      - "1880:1880"
+    volumes:
+      - nodered_data:/data
+      - ./broker/certs/ca.crt:/certs/ca.crt:ro
+      - ./broker/certs/backend.crt:/certs/backend.crt:ro
+      - ./broker/certs/backend.key:/certs/backend.key:ro
+    environment:
+      - TZ=Asia/Karachi
+      - MQTT_HOST=host.wokwi.internal
+      - MQTT_PORT=8883
+      - INFLUXDB_URL=http://influxdb:8086
+      - INFLUXDB_ORG=${INFLUXDB_ORG}
+      - INFLUXDB_BUCKET=${INFLUXDB_BUCKET}
+      - INFLUXDB_TOKEN=${INFLUXDB_TOKEN}
+    depends_on:
+      - mosquitto
+      - influxdb
+    networks:
+      - aq-network
+
+  influxdb:
+    image: influxdb:2.7
+    container_name: aq-influxdb
+    restart: unless-stopped
+    ports:
+      - "8086:8086"
+    volumes:
+      - influxdb_data:/var/lib/influxdb2
+      - influxdb_config:/etc/influxdb2
+    environment:
+      - DOCKER_INFLUXDB_INIT_MODE=setup
+      - DOCKER_INFLUXDB_INIT_USERNAME=${INFLUXDB_USERNAME}
+      - DOCKER_INFLUXDB_INIT_PASSWORD=${INFLUXDB_PASSWORD}
+      - DOCKER_INFLUXDB_INIT_ORG=${INFLUXDB_ORG}
+      - DOCKER_INFLUXDB_INIT_BUCKET=${INFLUXDB_BUCKET}
+      - DOCKER_INFLUXDB_INIT_ADMIN_TOKEN=${INFLUXDB_TOKEN}
+    networks:
+      - aq-network
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: aq-grafana
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=sp19_grafana_dev_password
+      - TZ=Asia/Karachi
+    depends_on:
+      - influxdb
+    networks:
+      - aq-network
+
+  gateway:
+    build:
+      context: .
+      dockerfile: gateway/Dockerfile
+    container_name: aq-gateway
+    restart: unless-stopped
+    ports:
+      - "5683:5683/udp"
+    volumes:
+      - ./broker/certs/ca.crt:/certs/ca.crt:ro
+      - ./broker/certs/gw-z1.crt:/certs/client.crt:ro
+      - ./broker/certs/gw-z1.key:/certs/client.key:ro
+    depends_on:
+      - mosquitto
+    networks:
+      - aq-network
+
+volumes:
+  nodered_data:
+  influxdb_data:
+  influxdb_config:
+  grafana_data:
+
+networks:
+  aq-network:
+    driver: bridge

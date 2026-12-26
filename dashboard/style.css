@@ -1,0 +1,243 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+header {
+    background: #123047;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #cbd5e1;
+}
+
+main {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.status-section,
+.sensor-panel,
+.history-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.status-section h2,
+.sensors-section h2,
+.history-section h2 {
+    margin-bottom: 15px;
+}
+
+#connectionStatus,
+.sensor-status {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    margin: 8px 0 15px;
+}
+
+.online {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.offline {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+#lastUpdated {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.sensors-section {
+    margin-bottom: 25px;
+}
+
+.section-description {
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+.sensor-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 22px;
+}
+
+.sensor-panel {
+    margin-bottom: 0;
+    border-top: 5px solid #0f766e;
+}
+
+.sensor-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.sensor-heading h3 {
+    color: #123047;
+    font-size: 20px;
+}
+
+.sensor-status {
+    margin: 0;
+    font-size: 13px;
+}
+
+.sensor-details {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 18px;
+    line-height: 1.7;
+}
+
+.readings {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.card {
+    background: #f8fafc;
+    text-align: center;
+    padding: 20px 10px;
+    border-radius: 10px;
+}
+
+.card h4 {
+    color: #64748b;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.card p {
+    font-size: 27px;
+    font-weight: bold;
+    color: #0f766e;
+    margin-bottom: 6px;
+}
+
+.card span {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.sensor-aqi {
+    text-align: center;
+    background: #f8fafc;
+    padding: 18px;
+    border-radius: 10px;
+    border-top: 4px solid #64748b;
+}
+
+.sensor-aqi h4 {
+    margin-bottom: 8px;
+}
+
+.sensor-aqi .aqi-value {
+    font-size: 38px;
+    font-weight: bold;
+    color: #0f766e;
+}
+
+.sensor-aqi .aqi-category {
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.sensor-aqi.good {
+    border-top-color: #16a34a;
+}
+
+.sensor-aqi.moderate {
+    border-top-color: #eab308;
+}
+
+.sensor-aqi.unhealthy-sensitive {
+    border-top-color: #f97316;
+}
+
+.sensor-aqi.unhealthy {
+    border-top-color: #dc2626;
+}
+
+.sensor-aqi.very-unhealthy {
+    border-top-color: #9333ea;
+}
+
+.sensor-aqi.hazardous {
+    border-top-color: #7f1d1d;
+}
+
+.history-section {
+    margin-bottom: 25px;
+}
+
+.history-section h2 {
+    margin-bottom: 15px;
+}
+
+.history-card h3 {
+    margin-bottom: 20px;
+    color: #334155;
+}
+
+.history-card canvas {
+    width: 100%;
+    height: 300px;
+    display: block;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #123047;
+    color: white;
+    margin-top: 40px;
+}
+
+@media (max-width: 750px) {
+    header h1 {
+        font-size: 23px;
+    }
+
+    .sensor-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 400px) {
+    .readings {
+        grid-template-columns: 1fr;
+    }
+}

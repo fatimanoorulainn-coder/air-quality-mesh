@@ -15,3 +15,6 @@ topic write aq/z1/indoor/in-z1-01/cmd
 user gw-z1
 topic write aq/z1/outdoor/out-z1-02/telemetry
 topic write aq/z1/outdoor/out-z1-02/status
+user backend
+topic read aq/#
+topic write aq/z1/indoor/in-z1-01/cmd

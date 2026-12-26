@@ -6,3 +6,11 @@ __pycache__/
 certs/
 *.key
 src/certs.h
+
+broker/certs/
+*.csr
+*.srl
+
+
+.env
+
