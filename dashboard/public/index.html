@@ -1,0 +1,30 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SP-19 Air Quality</title>
+<style>body{font:16px system-ui;max-width:900px;margin:auto;padding:16px}table{width:100%;border-collapse:collapse}
+td,th{border-bottom:1px solid #ccc;padding:6px;text-align:left}svg{width:100%;height:220px;border:1px solid #ccc}</style>
+<h1>SP-19 Air Quality</h1><p id="status">Loading…</p>
+<h2>Live readings</h2><table><thead><tr><th>Sensor<th>Zone<th>PM2.5 µg/m³<th>AQI<th>NO₂ ppb<th>State</tr></thead><tbody id="live"></tbody></table>
+<h2>Zones and 3-hour forecast</h2><table><thead><tr><th>Zone<th>PM2.5 now<th>AQI now<th>PM2.5 in 3 h<th>AQI in 3 h<th>Approximate area</tr></thead><tbody id="zones"></tbody></table>
+<h2>PM2.5, last hour</h2><svg id="chart" viewBox="0 0 600 220" preserveAspectRatio="none"></svg><p id="legend"></p>
+<p>Forecast is computed by the server from outdoor data. The model was trained on modelled (CAMS) data.</p>
+<script>
+const $=id=>document.getElementById(id), live={}, colors=['#1a73e8','#d93025','#188038','#9334e6'];
+const esc=s=>String(s??'–').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const row=a=>'<tr>'+a.map(v=>'<td>'+esc(v)).join('');
+function drawLive(){$('live').innerHTML=Object.values(live).map(d=>row([d.node,d.zone,d.pm25,d.aqi,d.no2,
+  Date.now()-d.seen<60000?'online':'no data for 60 s'])).join('');}
+function connect(){const ws=new WebSocket('ws://localhost:1880/aqi/live');
+  ws.onmessage=e=>{const d=JSON.parse(e.data);if(d.node&&d.pm25!==undefined){live[d.node]={...d,seen:Date.now()};drawLive();}};
+  ws.onclose=()=>setTimeout(connect,3000);}
+async function refresh(){try{
+  const r=await fetch('/api/summary');if(!r.ok)throw 0;const s=await r.json();
+  $('status').textContent=s.demo?'DEMO MODE: 1 minute stands for 1 hour in the forecast.':'Updated '+new Date().toLocaleTimeString();
+  $('zones').innerHTML=Object.entries(s.zones).map(([z,v])=>row([z,v.pm25,v.aqi,v.forecast??'need 6 steps of data',v.forecast_aqi,
+    v.location?v.location.lat+', '+v.location.lon+' (~1 km)':'not set'])).join('');
+  const h=s.history, nodes=[...new Set(h.map(p=>p.node))], max=Math.max(50,...h.map(p=>p.pm25)), now=Date.now();
+  $('chart').innerHTML=nodes.map((n,i)=>'<polyline fill="none" stroke-width="2" stroke="'+colors[i%4]+'" points="'+
+    h.filter(p=>p.node===n).map(p=>(600-(now-Date.parse(p.t))/6000)+','+(210-p.pm25/max*200)).join(' ')+'"/>').join('');
+  $('legend').innerHTML=nodes.map((n,i)=>'<span style="color:'+colors[i%4]+'">■ '+esc(n)+'</span> ').join('')+' Top of chart: '+Math.round(max)+' µg/m³';
+}catch(e){$('status').textContent='Cannot read history. Is InfluxDB running?';}}
+connect();refresh();setInterval(refresh,15000);setInterval(drawLive,5000);
+</script>
