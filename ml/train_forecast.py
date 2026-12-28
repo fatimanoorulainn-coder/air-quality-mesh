@@ -126,7 +126,7 @@ def export_header(params, path, sample_in, sample_out):
          "#pragma once\n#include <math.h>\n\nnamespace aq {\nnamespace model {\n\n"
          "const int LAGS = %d;\nconst float SCALE = %.1ff;\n" % (LAGS, SCALE))
     for k, (W, b) in enumerate(params):
-        h += c_array("W%d" % k, W) + c_array("B%d" % k, b)
+        h += c_array("W%d" % k, W) + c_array("BIAS%d" % k, b)
     h += c_array("TEST_PM25", sample_in[0]) + "const int TEST_HOUR = %d;\n" % sample_in[1]
     h += "const float TEST_EXPECTED = %.4ff;\n" % sample_out
     h += """
@@ -147,9 +147,9 @@ inline float predictPm25In3h(const float* pm25, int hour) {
   const float a = 6.2831853f * (float)hour / 24.0f;
   x[LAGS] = sinf(a);
   x[LAGS + 1] = cosf(a);
-  layer(W0, B0, x, LAGS + 2, h1, 16, true);
-  layer(W1, B1, h1, 16, h2, 8, true);
-  layer(W2, B2, h2, 8, y, 1, false);
+  layer(W0, BIAS0, x, LAGS + 2, h1, 16, true);
+  layer(W1, BIAS1, h1, 16, h2, 8, true);
+  layer(W2, BIAS2, h2, 8, y, 1, false);
   const float p = pm25[LAGS - 1] + y[0] * SCALE;
   return p < 0.0f ? 0.0f : p;
 }
