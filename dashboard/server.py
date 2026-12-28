@@ -140,4 +140,4 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     print("Dashboard on http://localhost:5500" + (" (DEMO forecast)" if DEMO else ""))
-    ThreadingHTTPServer(("127.0.0.1", 5500), Handler).serve_forever()
+    ThreadingHTTPServer(("127.0.0.1", 5500), Handler).serve_forever()    # NOSONAR: loopback only, never exposed to the network
