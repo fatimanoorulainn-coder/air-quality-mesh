@@ -8,7 +8,7 @@
 
 #include "../app.h"
 #include "aqi.h"
-#include "forecaster.h"
+#include "model_forecaster.h"
 #include "purifier_fsm.h"
 #include "ring_buffer.h"
 
@@ -34,8 +34,14 @@ void queueMessage(OutKind kind, const char* payload, size_t len) {
 #ifdef AQ_ROLE_INDOOR
 Esp32Actuators actuators;
 PurifierFsm fsm;
-TrendForecaster forecaster(30, 151);
-RingBuffer<float, 60> pmHistory;  // last hour, 1 sample/min
+ModelForecaster forecaster(151);
+RingBuffer<float, model::LAGS> outdoorHistory;  // one value per model step
+#ifdef AQ_FORECAST_DEMO
+const uint32_t MODEL_STEP_MS = 60000;    // demo: 1 minute stands in for 1 hour
+#else
+const uint32_t MODEL_STEP_MS = 3600000;  // the model was trained on hourly data
+#endif
+const uint32_t PKT_OFFSET_S = 5 * 3600;  // model hour-of-day is Pakistan time
 ForecastResult localForecast = {false, NAN, -1, false};
 
 volatile uint32_t buttonPresses = 0;
@@ -77,7 +83,7 @@ void controlTask(void*) {
   attachInterrupt(digitalPinToInterrupt(cfg::PIN_BUTTON), onButton, FALLING);
   uint32_t seenPresses = 0;
   ManualCommand lastManual = CMD_NONE;
-  uint32_t lastHistoryMs = 0, lastForecastMs = 0;
+  uint32_t lastHistoryMs = 0;
   bool historyStarted = false;
 #endif
 
@@ -111,28 +117,34 @@ void controlTask(void*) {
 
 #ifdef AQ_ROLE_INDOOR
     const uint32_t now = millis();
-    // ---- forecaster history + inference (once a minute) ------------------
-    if (fresh && (!historyStarted || now - lastHistoryMs >= cfg::HISTORY_PERIOD_MS)) {
-      historyStarted = true;
-      lastHistoryMs = now;
-      pmHistory.push(pmOk ? snap.pm25.value : NAN);
-    }
-    if (now - lastForecastMs >= cfg::FORECAST_PERIOD_MS) {
-      lastForecastMs = now;
-      float window[60];
-      for (size_t i = 0; i < pmHistory.size(); ++i) window[i] = pmHistory.at(i);
-      localForecast = forecaster.predict(window, pmHistory.size(), 1.0f);
-      if (localForecast.valid)
-        Serial.printf("[forecast] %s: PM2.5 +3h = %.1f (AQI %d) spike=%d\n",
-                      forecaster.name(), localForecast.pm25In3h, localForecast.aqiIn3h,
-                      localForecast.spike);
-    }
-
     // ---- network inputs ---------------------------------------------------
     InboundState inbound;
     xSemaphoreTake(gApp.inboundMutex, portMAX_DELAY);
     inbound = gApp.inbound;
     xSemaphoreGive(gApp.inboundMutex);
+
+    // ---- forecaster: outdoor history, one inference per model step --------
+    const bool outdoorFresh =
+        inbound.haveOutdoor && now - inbound.outdoorAtMs < cfg::OUTDOOR_STALE_MS;
+    const uint32_t epoch = epochNow();
+    const bool due = historyStarted ? now - lastHistoryMs >= MODEL_STEP_MS
+                                    : outdoorFresh && epoch > 0;
+    if (due) {
+      historyStarted = true;
+      lastHistoryMs = now;
+      outdoorHistory.push(outdoorFresh ? inbound.outdoor.pm25 : NAN);
+      float window[model::LAGS];
+      for (size_t i = 0; i < outdoorHistory.size(); ++i) window[i] = outdoorHistory.at(i);
+      forecaster.setHour((int)(((epoch + PKT_OFFSET_S) / 3600) % 24));
+      localForecast = forecaster.predict(window, outdoorHistory.size(), 60.0f);
+      if (localForecast.valid)
+        Serial.printf("[forecast] %s: outdoor PM2.5 +3h = %.1f (AQI %d) spike=%d\n",
+                      forecaster.name(), localForecast.pm25In3h, localForecast.aqiIn3h,
+                      localForecast.spike);
+      else
+        Serial.printf("[forecast] waiting for history (%u/%d)\n",
+                      (unsigned)outdoorHistory.size(), model::LAGS);
+    }
 
     bool remoteForecastFresh =
         inbound.haveForecast && inbound.forecast.valid &&
