@@ -43,6 +43,7 @@ size_t finish(JsonDocument& doc, char* out, size_t outLen) {
 size_t serializeTelemetry(const NodeIdentity& id, const SensorSnapshot& s,
                           const AqiResult& aqi, const PurifierStatus* purifier,
                           char* out, size_t outLen) {
+  // Populate the stable telemetry schema once, then serialize only to the supplied buffer.
   JsonDocument doc;
   doc["v"] = kSchemaVersion;
   doc["node"] = id.nodeId;
