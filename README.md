@@ -17,6 +17,7 @@ An IoT system that monitors indoor and outdoor air quality with ESP32 nodes, sen
 - [Repository Structure](#repository-structure)
 - [Team](#team)
 - [Documentation](#documentation)
+- [Final Report and Demo](#final-report-and-demo)
 
 ## Features and Status
 
@@ -95,8 +96,8 @@ The finite-state machine adjusts fan speed and ventilation using sensor readings
 ### 1. Clone the repository
 
 ```bash
-git clone <repository-url> SP-19
-cd SP-19
+git clone https://github.com/fatimanoorulainn-coder/air-quality-mesh.git
+cd air-quality-mesh
 ```
 
 Run all following commands from the project root.
@@ -238,10 +239,16 @@ SP-19/
 
 | Member | Name | Responsibility | Key deliverables |
 |---|---|---|---|
-| 1 | _Fatima Noor _ | Embedded systems and firmware | ESP32 firmware, simulations, FSM, unit tests |
-| 2 | _Hassan Abid_ | Networking and security | MQTT, gateway, TLS/mTLS, ACL, reliability tests |
-| 3 | _Fatima Khalid_ | Backend and visualization | Docker stack, Node-RED, InfluxDB, Grafana, WebSocket |
-| 4 | _Muhammad Sher _ | TinyML, public dashboard and DevOps | Forecast model, public dashboard, CI, OTA, integration tests |
+| 1 | Fatima Noorulain (BSSE23003) | Embedded systems and firmware | ESP32 firmware, simulations, FSM, unit tests |
+| 2 | Hassan Abid (BSSE23015) | Networking and security | MQTT, gateway, TLS/mTLS, ACL, reliability tests |
+| 3 | Fatima Khalid (BSSE23104) | Backend and visualization | Docker stack, Node-RED, InfluxDB, Grafana, WebSocket |
+| 4 | Muhammad Sher (BSSE23023) | Final documentation and repository maintenance | Final report, final demo video, documentation updates |
+
+## Final Report and Demo
+
+- [Final SP-19 report](docs/final/SP19_report_final.pdf)
+- [Final report source](docs/final/SP19_report_final.docx)
+- [Final SP-19 demonstration video](docs/final/final_video_sp19.mp4)
 
 ## Documentation
 
