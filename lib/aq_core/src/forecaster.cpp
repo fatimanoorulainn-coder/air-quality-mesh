@@ -10,6 +10,7 @@ TrendForecaster::TrendForecaster(size_t minSamples, int spikeAqi)
     : minSamples_(minSamples < 2 ? 2 : minSamples), spikeAqi_(spikeAqi) {}
 
 ForecastResult TrendForecaster::predict(const float* h, size_t n, float stepMinutes) {
+  // Return an invalid result instead of extrapolating from an insufficient sample window.
   ForecastResult r = {false, NAN, -1, false};
   if (h == 0 || n < minSamples_ || !(stepMinutes > 0.0f)) return r;
 
