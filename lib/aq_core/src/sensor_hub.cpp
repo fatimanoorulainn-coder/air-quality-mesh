@@ -20,6 +20,7 @@ bool SensorHub::begin() {
 }
 
 SensorSnapshot SensorHub::sample(uint32_t uptimeMs, uint32_t epochS) {
+  // Capture a sequence number and timestamp alongside readings from every sensor channel.
   SensorSnapshot s;
   s.seq = ++seq_;
   s.uptime_ms = uptimeMs;
