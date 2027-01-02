@@ -75,6 +75,7 @@ void applyOutputs(const AqiResult& aqi) {
 #endif  // AQ_ROLE_INDOOR
 
 void controlTask(void*) {
+  // Register the control loop with the watchdog before entering the periodic control cycle.
   esp_task_wdt_add(NULL);
 #ifdef AQ_ROLE_INDOOR
   actuators.begin();
