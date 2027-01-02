@@ -21,6 +21,7 @@ DhtClimate climateSensor(cfg::PIN_DHT);
 SensorHub hub(pmSensor, no2Sensor, climateSensor);
 
 void sensorTask(void*) {
+  // Register the sampling task with the watchdog and initialize the sensor HAL.
   esp_task_wdt_add(NULL);
   hub.begin();
   Serial.printf("[sensor] HAL up: %s, %s, %s\n", pmSensor.model(), no2Sensor.model(),
