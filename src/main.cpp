@@ -15,6 +15,7 @@ App gApp;
 using namespace aq;
 
 void setup() {
+  // Initialize RTOS queues and synchronization primitives before starting tasks.
   Serial.begin(115200);
   delay(200);  // let the USB-serial settle (only blocking call, before RTOS tasks)
 
