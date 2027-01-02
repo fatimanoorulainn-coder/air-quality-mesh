@@ -45,6 +45,7 @@ def predict(model, values, hour):
 
 def forecast(model, series, step):
     """series: {time: pm25}. Needs 6 consecutive steps, otherwise returns None."""
+    # Align historical data to the configured step before creating the model window.
     # The unfinished window is stamped "now": use only values on exact step boundaries.
     series = {t: v for t, v in series.items() if (t - datetime.min) % step == timedelta(0)}
     if not series:
