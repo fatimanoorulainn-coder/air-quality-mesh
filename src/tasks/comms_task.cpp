@@ -85,6 +85,7 @@ void updateStatusLed(bool connected) {
 }
 
 void commsTask(void*) {
+  // Build role-specific topics once so all publish and subscription operations stay consistent.
   const NodeIdentity& id = gApp.id;
   buildNodeTopic(topicTelemetry, sizeof(topicTelemetry), id.zoneId, id.role, id.nodeId,
                  TOPIC_TELEMETRY);
