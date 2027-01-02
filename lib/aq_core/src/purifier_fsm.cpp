@@ -121,6 +121,7 @@ PurifierState PurifierFsm::desiredAuto(const PurifierInputs& in) const {
 }
 
 bool PurifierFsm::step(const PurifierInputs& in) {
+  // Process manual overrides before the automatic pollution-control rules.
   const PurifierState before = state_;
   const uint32_t now = in.nowMs;
 
