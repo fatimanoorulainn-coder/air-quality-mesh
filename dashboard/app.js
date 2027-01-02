@@ -217,6 +217,7 @@ function renderSensors() {
 
 // Connect to Node-RED WebSocket.
 function connectWebSocket() {
+    // Reconnect after an unexpected WebSocket connection failure.
     socket = new WebSocket(WS_URL);
 
     socket.onopen = () => {
